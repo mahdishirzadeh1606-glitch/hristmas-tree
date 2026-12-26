@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Christmas Magic 🎄</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;
+ background:radial-gradient(ellipse at center,#193b35,#071b20);
+ display:flex;align-items:center;justify-content:center;
+ overflow:hidden;color:white;font-family:Georgia,serif;
+}
+.scene{text-align:center;position:relative;z-index:2}
+h1{color:#ffd777;font-size:clamp(25px,5vw,42px);
+ text-shadow:0 0 20px #ffc44d;letter-spacing:3px}
+.tree{position:relative;width:310px;height:430px;margin:auto}
+.star{
+ position:absolute;top:0;left:50%;transform:translateX(-50%);
+ color:#ffdf70;font-size:65px;
+ text-shadow:0 0 15px gold,0 0 40px gold;
+ animation:shine 1.5s infinite alternate;z-index:10
+}
+@keyframes shine{to{filter:brightness(1.7);transform:translateX(-50%) scale(1.15)}}
+.layer{
+ position:absolute;left:50%;transform:translateX(-50%);
+ width:0;height:0;border-left:var(--w) solid transparent;
+ border-right:var(--w) solid transparent;
+ border-bottom:var(--h) solid var(--green);
+ filter:drop-shadow(0 5px 5px #03150c);
+}
+.l1{top:55px;--w:65px;--h:110px;--green:#167044}
+.l2{top:110px;--w:100px;--h:135px;--green:#08713c}
+.l3{top:175px;--w:135px;--h:145px;--green:#075c34}
+.l4{top:245px;--w:160px;--h:155px;--green:#064b2c}
+.trunk{
+ position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+ width:43px;height:78px;background:linear-gradient(90deg,#98451e,#ef9849,#b75c27);
+ border-radius:4px;
+}
+.light{
+ position:absolute;width:11px;height:11px;border-radius:50%;
+ background:#ffe17a;box-shadow:0 0 12px 4px #ffd65b;
+ animation:blink .8s infinite alternate;z-index:5
+}
+@keyframes blink{to{opacity:.35;transform:scale(.7)}}
+.ball{
+ position:absolute;width:17px;height:17px;border-radius:50%;
+ background:radial-gradient(at 30% 25%,white,#e83d45 35%,#9b101c);
+ box-shadow:0 0 8px #f66;z-index:6
+}
+.gift{
+ position:absolute;bottom:0;width:65px;height:53px;
+ background:#c52e43;border:2px solid #f4c66d;
+}
+.gift:before{
+ content:"";position:absolute;left:27px;top:0;width:10px;height:100%;
+ background:#f6d47b
+}
+.g1{left:10px;bottom:2px}
+.g2{right:0;bottom:3px;background:#1769a0}
+.g3{left:110px;bottom:-12px;background:#d49b2c}
+.snow{
+ position:absolute;top:-15px;color:white;
+ animation:fall linear infinite;opacity:.8
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.subtitle{color:#d9f3e5;letter-spacing:2px;font-size:15px}
+</style>
+</head>
+<body>
+<div id="snow"></div>
+<div class="scene">
+<h1>Merry Christmas</h1>
+<p class="subtitle">✨ A little magic for you ✨</p>
+<div class="tree">
+<div class="star">★</div>
+<div class="layer l1"></div>
+<div class="layer l2"></div>
+<div class="layer l3"></div>
+<div class="layer l4"></div>
+<div class="trunk"></div>
+<div class="gift g1"></div>
+<div class="gift g2"></div>
+<div class="gift g3"></div>
+</div>
+<p class="subtitle">May your days sparkle with joy ❤️</p>
+</div>
+<script>
+const tree=document.querySelector('.tree');
+const positions=[
+[135,95],[180,145],[100,165],[220,195],
+[75,230],[160,230],[245,255],[115,285],
+[195,310],[65,330],[230,345],[145,365]
+];
+positions.forEach(([x,y],i)=>{
+ const el=document.createElement('div');
+ el.className=i%3===0?'ball':'light';
+ el.style.left=x+'px';el.style.top=y+'px';
+ el.style.animationDelay=Math.random()+'s';
+ tree.appendChild(el);
+});
+for(let i=0;i<90;i++){
+ const s=document.createElement('span');
+ s.className='snow';s.textContent='❄';
+ s.style.left=Math.random()*100+'vw';
+ s.style.fontSize=(8+Math.random()*15)+'px';
+ s.style.animationDuration=(5+Math.random()*9)+'s';
+ s.style.animationDelay=(-Math.random()*12)+'s';
+ document.getElementById('snow').appendChild(s);
+}
+</script>
+</body>
+</html>
